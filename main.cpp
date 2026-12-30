@@ -1,5 +1,5 @@
 #include <iostream>
-#include "tubes.h"
+#include "header.h"
 using namespace std;
 
 int main(){
@@ -19,7 +19,7 @@ int main(){
 
     while (pilihan != 0) {
         cout << "\n================================" << endl;
-        cout << "       WONDERPARK MANAGEMENT" << endl;
+        cout << "       THEMEPARK MANAGEMENT" << endl;
         cout << "================================" << endl;
         cout << "1. Tambah Wisata" << endl;
         cout << "2. Tambah Wahana" << endl;
@@ -45,7 +45,7 @@ int main(){
         searchWisataByID(L, idWisata, wisata);
 
         if (wisata == nullptr) {
-            cout << "Nama Wisata     : ";
+        cout << "Nama Wisata     : ";
         cin >> nama;
         cout << "Lokasi          : ";
         cin >> lokasi;
@@ -72,33 +72,32 @@ int main(){
         searchWisataByID(L, idWisata, wisata);
 
         if (wisata != nullptr) {
-        cout << "ID Wahana          : ";
-        cin >> idWahana;
-        cout << "Nama Wahana        : ";
-        cin >> nama;
-        cout << "Jenis Wahana       : ";
-        cin >> jenis;
-        cout << "Tinggi Minimum (cm): ";
-        cin >> tinggiMinimum;
-        cout << "Status Operasional : ";
-        cin >> statusOperasional;
-        cout << "Biaya Tambahan     : ";
-        cin >> biayaTambahan;
-
-        searchWahanaByID(wisata, idWahana, wahana);
-
-        if (wahana == nullptr) {
-            wahana = createElemenWahana(idWahana, nama, jenis, tinggiMinimum, statusOperasional, biayaTambahan);
-            insertLastWahana(wisata, wahana);
-
-            cout << "Data wahana berhasil ditambahkan." << endl;
+            cout << "ID Wahana          : ";
+            cin >> idWahana;
+            searchWahanaByID(wisata, idWahana, wahana);
+            if (wahana == nullptr) {
+                cout << "Nama Wahana        : ";
+                cin >> nama;
+                cout << "Jenis Wahana       : ";
+                cin >> jenis;
+                cout << "Tinggi Minimum (cm): ";
+                cin >> tinggiMinimum;
+                cout << "Status Operasional : ";
+                cin >> statusOperasional;
+                cout << "Biaya Tambahan     : ";
+                cin >> biayaTambahan;
+                wahana = createElemenWahana(
+                    idWahana, nama, jenis,
+                    tinggiMinimum, statusOperasional, biayaTambahan
+                );
+                insertLastWahana(wisata, wahana);
+                cout << "Data wahana berhasil ditambahkan." << endl;
             } else {
                 cout << "ID wahana sudah digunakan pada wisata tersebut." << endl;
             }
         } else {
             cout << "Data wisata tidak ditemukan." << endl;
         }
-
     } else if (pilihan == 3) {
         cout << "\n=== CARI WISATA BERDASARKAN LOKASI ===" << endl;
         cout << "Masukkan Lokasi: ";
@@ -197,36 +196,42 @@ int main(){
             searchWisataByID(L, idWisata, wisata);
 
             if (wisata != nullptr) {
-            cout << "\nNama Wisata : " << wisata->info.nama << endl;
-            cout << "Harga Tiket : Rp" << wisata->info.hargaTiket << endl;
+                cout << "\nNama Wisata : " << wisata->info.nama << endl;
+                cout << "Harga Tiket : Rp" << wisata->info.hargaTiket << endl;
 
-            cout << "\nMasukkan ID Wahana: ";
-            cin >> idWahana;
+                cout << "\nMasukkan ID Wahana: ";
+                cin >> idWahana;
 
-            searchWahanaByID(wisata, idWahana, wahana);
+                searchWahanaByID(wisata, idWahana, wahana);
 
-            if (wahana != nullptr) {
-            jumlah = hitungTotalHarga(wisata, wahana);
+                if (wahana != nullptr) {
+                jumlah = hitungTotalHarga(wisata, wahana);
 
-            cout << "\n=== RINCIAN PEMBAYARAN ===" << endl;
-            cout << "Wisata          : " << wisata->info.nama << endl;
-            cout << "Wahana          : " << wahana->info.nama << endl;
-            cout << "Harga Tiket     : Rp" << wisata->info.hargaTiket << endl;
-            cout << "Biaya Wahana    : Rp" << wahana->info.biayaTambahan << endl;
-            cout << "-----------------------------" << endl;
-            cout << "Total Harga     : Rp" << jumlah << endl;
-        } else {
-            cout << "Data wahana tidak ditemukan." << endl;
-        }
-    } else if (pilihan == 0) {
-            cout << "Program WonderPark Management selesai." << endl;
+                    cout << "\n=== RINCIAN PEMBAYARAN ===" << endl;
+                    cout << "Wisata          : " << wisata->info.nama << endl;
+                    cout << "Wahana          : " << wahana->info.nama << endl;
+                    cout << "Harga Tiket     : Rp" << wisata->info.hargaTiket << endl;
+                    cout << "Biaya Wahana    : Rp" << wahana->info.biayaTambahan << endl;
+                    cout << "-----------------------------" << endl;
+                    cout << "Total Harga     : Rp" << jumlah << endl;
+                } else {
+                    cout << "Data wahana tidak ditemukan." << endl;
+                }
+            } else {
+                cout << "Data wisata tidak ditemukan." << endl;
+            }
+
+        } else if (pilihan == 0) {
+            cout << "Program ThemePark Management selesai." << endl;
+
         } else {
             cout << "Pilihan tidak valid." << endl;
         }
     }
-    }
+
     return 0;
 }
+
 
 
 
