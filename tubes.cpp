@@ -1,6 +1,5 @@
 #include <iostream>
-#include "tubes.h#include <iostream>
-#include "header.h"
+#include "tubes.h"
 
 void createListWisata(ListWisata &L) {
     L.first = nullptr;
